@@ -1,0 +1,15 @@
+
+target/
+dbt_packages/
+logs/
+.venv/
+.user.yml
+/.rill-data.*/
+.rill/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.duckdb
+*.duckdb.wal

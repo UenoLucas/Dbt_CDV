@@ -1,0 +1,13 @@
+type: model
+connector: duckdb
+materialize: true
+sql: |
+  SELECT
+      client_id,
+      name,
+      asset_ticker,
+      bought_shares,
+      sold_shares,
+      net_quantity,
+      net_value
+  FROM cdv.main_marts.mart_client_portfolio

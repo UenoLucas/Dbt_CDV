@@ -1,0 +1,16 @@
+version: 2
+
+data_tests:
+  - name: assert_no_negative_position
+    description: |
+      Verifica se cada cliente tem posição líquida não negativa por ativo
+      no `mart_client_portfolio`, ao fim do histórico disponível.
+      A posição líquida é a quantidade comprada menos a quantidade vendida.
+
+      O teste retorna uma linha por par de cliente e ativo com `net_quantity < 0`.
+      Cada linha traz `client_id`, `asset_ticker`, `net_quantity` e `net_value`.
+      O valor líquido negociado (`net_value`) serve de contexto para a investigação.
+
+      O resultado esperado é zero linhas. Se houver ocorrências, o dbt emite
+      um aviso porque os dados do desafio incluem posições negativas conhecidas.
+      Por exemplo, `C5` tem uma posição de −400 unidades em `BBDC4`.

@@ -1,0 +1,19 @@
+type: metrics_view
+explore:
+  skip: true
+display_name: Volume mensal negociado
+model: monthly_trading_volume
+dimensions:
+  - name: trade_month
+    column: trade_month
+    label: Mês de referência
+measures:
+  - name: total_trades
+    label: Total de operações
+    expression: SUM(total_trades)
+  - name: total_shares
+    label: Quantidade negociada
+    expression: SUM(total_shares)
+  - name: total_volume
+    label: Volume financeiro negociado
+    expression: SUM(total_volume)

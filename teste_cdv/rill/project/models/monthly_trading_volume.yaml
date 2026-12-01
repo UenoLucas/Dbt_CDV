@@ -1,0 +1,10 @@
+type: model
+connector: duckdb
+materialize: true
+sql: |
+  SELECT
+      trade_month,
+      total_trades,
+      total_shares,
+      total_volume
+  FROM cdv.main_marts.mart_monthly_trading_volume

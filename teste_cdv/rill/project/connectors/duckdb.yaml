@@ -1,0 +1,5 @@
+type: connector
+driver: duckdb
+managed: true
+init_sql: |
+  ATTACH '/data/cdv.duckdb' AS cdv (READ_ONLY);

@@ -1,0 +1,29 @@
+type: canvas
+display_name: Volume mensal negociado
+rows:
+  - height: 380px
+    items:
+      - bar_chart:
+          metrics_view: monthly_trading_volume_metrics
+          x:
+            field: trade_month
+            type: nominal
+            sort: x
+            title: Mês de referência
+          y:
+            field: total_volume
+            type: quantitative
+            title: Volume financeiro negociado
+            zeroBasedOrigin: true
+  - height: 420px
+    items:
+      - table:
+          metrics_view: monthly_trading_volume_metrics
+          columns:
+            - trade_month
+            - total_trades
+            - total_shares
+            - total_volume
+          sort_by: trade_month
+          sort_dir: asc
+          hide_totals_row: true

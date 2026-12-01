@@ -1,0 +1,16 @@
+type: canvas
+display_name: Carteira de clientes
+rows:
+  - height: 600px
+    items:
+      - table:
+          metrics_view: portfolio_metrics
+          columns:
+            - client_id
+            - client_name
+            - asset_ticker
+            - total_bought_shares
+            - total_sold_shares
+            - total_net_quantity
+            - total_net_value
+          hide_totals_row: true

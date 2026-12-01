@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_transactions
+    description: >-
+      Fato incremental com uma linha por transação. Reprocessa a última data
+      carregada e as datas posteriores, com merge por transaction_id. Para
+      incorporar dados retroativos anteriores a esse limite, use --full-refresh.
+    columns:
+      - name: transaction_id
+        description: ID da transação.
+        data_tests: [not_null, unique]
+      - name: client_id
+        description: ID do cliente.
+        data_tests: [not_null]
+      - name: asset_ticker
+        description: Código de negociação do ativo.
+        data_tests: [not_null]
+      - name: operation
+        description: Tipo de operação BUY - SELL.
+      - name: quantity
+        description: Quantidade de unidades negociadas.
+      - name: unit_price
+        description: Preço negociado por unidade.
+      - name: transaction_date
+        description: Data da operação.
+      - name: client_state
+        description: UF informada no cadastro do cliente, quando disponível.
+      - name: signed_quantity
+        description: Quantidade positiva para compra e negativa para venda.
+      - name: signed_value
+        description: Quantidade com sinal multiplicada pelo preço unitário negociado.
+
+  - name: dim_clients
+    description: Dimensão com uma linha por cliente.
+    columns:
+      - name: client_id
+        description: ID do cliente.
+        data_tests: [not_null, unique]
+      - name: name
+        description: Nome do cliente.
+      - name: city
+        description: Município informado no cadastro.
+      - name: state
+        description: Sigla da unidade federativa do cliente.
+      - name: created_at
+        description: Data de criação do cadastro.
+
+  - name: mart_client_portfolio
+    description: Posição líquida ao fim do histórico disponível, por cliente e ativo.
+    columns:
+      - name: client_id
+        description: ID do cliente.
+        data_tests: [not_null]
+      - name: name
+        description: Nome informado no cadastro do cliente.
+      - name: asset_ticker
+        description: Código de negociação do ativo.
+        data_tests: [not_null]
+      - name: bought_shares
+        description: Total de unidades compradas por cliente e ativo.
+      - name: sold_shares
+        description: Total de unidades vendidas por cliente e ativo.
+      - name: net_quantity
+        description: Total de unidades compradas menos o total de unidades vendidas.
+        data_tests: [not_null]
+      - name: net_value
+        description: Valor das compras menos o valor das vendas aos preços negociados em cada operação.
+        data_tests: [not_null]
+
+  - name: mart_monthly_trading_volume
+    description: Volume de operações agrupados por mês
+    columns:
+      - name: trade_month
+        description: Ano/mes
+      - name: total_trades
+        description: Soma operações por mês
+      - name: total_shares
+        description: Soma da quantitade de papéis
+      - name: total_volume
+        description: volume total

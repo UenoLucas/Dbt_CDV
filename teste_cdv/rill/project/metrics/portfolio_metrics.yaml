@@ -1,0 +1,28 @@
+type: metrics_view
+explore:
+  skip: true
+display_name: Posição por cliente e ativo
+model: portfolio
+dimensions:
+  - name: client_id
+    column: client_id
+    label: ID Cliente
+  - name: client_name
+    column: name
+    label: Nome Cliente
+  - name: asset_ticker
+    column: asset_ticker
+    label: Ativo
+measures:
+  - name: total_bought_shares
+    label: Ações compradas
+    expression: SUM(bought_shares)
+  - name: total_sold_shares
+    label: Ações vendidas
+    expression: SUM(sold_shares)
+  - name: total_net_quantity
+    label: Quantidade líquida
+    expression: SUM(net_quantity)
+  - name: total_net_value
+    label: Valor líquido negociado
+    expression: SUM(net_value)

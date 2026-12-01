@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: int_transactions
+    description: Uma linha por transação, com UF do cadastro e quantidades e valores com sinal.
+    columns:
+      - name: transaction_id
+        description: ID da transação.
+        data_tests: [not_null, unique]
+      - name: client_id
+        description: ID do cliente.
+        data_tests: [not_null]
+      - name: asset_ticker
+        description: Código de negociação do ativo.
+        data_tests: [not_null]
+      - name: operation
+        description: Tipo de operação, BUY ou SELL.
+      - name: quantity
+        description: Quantidade de unidades negociadas.
+      - name: unit_price
+        description: Preço negociado por unidade.
+      - name: transaction_date
+        description: Data da operação.
+      - name: client_state
+        description: UF informada no cadastro do cliente, quando disponível.
+      - name: signed_quantity
+        description: Quantidade positiva para compra e negativa para venda.
+      - name: signed_value
+        description: Quantidade com sinal multiplicada pelo preço unitário negociado.

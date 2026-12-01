@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: transactions
+    description: Operações brutas de compra e venda de ativos - transactions.csv.
+    columns:
+      - name: transaction_id
+        data_tests: [not_null, unique]
+      - name: client_id
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: operation
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['BUY', 'SELL']
+
+  - name: clients
+    description: Cadastro bruto de clientes - clients.csv.
+    columns:
+      - name: client_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
